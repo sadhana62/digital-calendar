@@ -9,6 +9,7 @@ export type SavedRange = {
   start: string;
   end: string;
   id: string;
+  label?: string;
   createdAt: string;
 };
 
@@ -38,11 +39,36 @@ export type MoodCard = {
   gradient: string;
 };
 
+export type MonthProfileColors = {
+  primary: string;
+  secondary: string;
+  accent: string;
+  overlay: string;
+};
+
+export type MonthProfile = {
+  month: string;
+  year: number;
+  mood: string;
+  note: string;
+  theme: string;
+  city: string;
+  searchTerm: string;
+  colors: MonthProfileColors;
+};
+
 export type EditorialMonth = {
   month: number;
   issue: string;
   title: string;
   description: string;
+  theme?: string;
+  mood?: string;
+  note?: string;
+  city?: string;
+  searchTerm?: string;
+  colors?: MonthProfileColors;
+  heroImage?: string;
   heroGradient: string;
   heroTint: string;
   tags: string[];

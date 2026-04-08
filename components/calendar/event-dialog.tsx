@@ -14,6 +14,10 @@ import {
 } from "@/components/ui/dialog";
 import type { EventType } from "@/types/calendar";
 
+function toDateKey(date: Date) {
+  return format(date, "yyyy-MM-dd");
+}
+
 type EventDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -29,7 +33,6 @@ export function EventDialog({
 }: EventDialogProps) {
   const [title, setTitle] = React.useState("");
   const [date, setDate] = React.useState(defaultDate);
-  const [type, setType] = React.useState<EventType>("studio");
 
   React.useEffect(() => {
     if (open) {
@@ -37,12 +40,15 @@ export function EventDialog({
     }
   }, [defaultDate, open]);
 
-  function handleSave() {
+  function handleSave(e?: React.FormEvent) {
+    if (e) {
+      e.preventDefault();
+    }
     if (!title.trim() || !date) {
       return;
     }
 
-    onSubmit({ title: title.trim(), date, type });
+    onSubmit({ title: title.trim(), date, type: "studio" as EventType });
     setTitle("");
     onOpenChange(false);
   }
@@ -50,6 +56,7 @@ export function EventDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md rounded-2xl border-border/60 bg-popover/95 p-0 backdrop-blur-sm">
+        <form onSubmit={handleSave}>
         <DialogHeader className="p-5 pb-2">
           <DialogTitle className="serif-display text-2xl">Add Event</DialogTitle>
           <DialogDescription>
@@ -62,7 +69,7 @@ export function EventDialog({
             <Input
               value={title}
               onChange={(event) => setTitle(event.target.value)}
-              placeholder="Studio review after dusk"
+              placeholder="holiday, tour etc"
               className="h-10 rounded-xl border-border/70 bg-background/60"
             />
           </div>
@@ -75,29 +82,17 @@ export function EventDialog({
               className="h-10 rounded-xl border-border/70 bg-background/60"
             />
           </div>
-          <div className="grid gap-2">
-            <label className="meta-label">Type</label>
-            <select
-              value={type}
-              onChange={(event) => setType(event.target.value as EventType)}
-              className="h-10 rounded-xl border border-border/70 bg-background/60 px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40"
-            >
-              <option value="studio">Studio</option>
-              <option value="ritual">Ritual</option>
-              <option value="review">Review</option>
-              <option value="personal">Personal</option>
-            </select>
-          </div>
           <p className="text-xs text-muted-foreground">
             {date ? `Event date: ${format(new Date(date), "EEEE, MMM dd")}` : "Choose a date"}
           </p>
         </div>
-        <DialogFooter className="rounded-b-2xl border-border/60 bg-muted/40">
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
+        <DialogFooter className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:space-x-0 rounded-b-2xl border-t border-border/60 bg-muted/40 p-4">
+          <Button type="button" variant="outline" onClick={() => onOpenChange(false)} className="shadow-none">
             Cancel
           </Button>
-          <Button onClick={handleSave}>Save event</Button>
+          <Button type="submit" className="shadow-none">Save event</Button>
         </DialogFooter>
+        </form>
       </DialogContent>
     </Dialog>
   );

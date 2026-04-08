@@ -1,4 +1,5 @@
 import type { EditorialMonth } from "@/types/calendar";
+import { MONTH_PROFILE_BY_NAME } from "@/data/month-profiles";
 
 const gradients = {
   jan: "from-slate-200 via-stone-100 to-zinc-200 dark:from-slate-900 dark:via-slate-800 dark:to-zinc-900",
@@ -14,6 +15,70 @@ const gradients = {
   nov: "from-stone-200 via-zinc-200 to-slate-200 dark:from-stone-950 dark:via-zinc-900 dark:to-slate-900",
   dec: "from-sky-100 via-blue-100 to-slate-100 dark:from-sky-950 dark:via-blue-950 dark:to-slate-900",
 } as const;
+
+const MONTH_MEDIA: Array<{ name: string; theme: string; imageUrl?: string }> = [
+  {
+    name: "January",
+    theme: "winter",
+    imageUrl: "/months/jan.jpg",
+  },
+  {
+    name: "February",
+    theme: "cozy",
+    imageUrl: "/months/feb.jpg",
+  },
+  {
+    name: "March",
+    theme: "spring",
+    imageUrl: "/months/march.jpg",
+  },
+  {
+    name: "April",
+    theme: "rain",
+    imageUrl: "/months/june.jpg",
+  },
+  {
+    name: "May",
+    theme: "blooms",
+    imageUrl: "/months/may.jpg",
+  },
+  {
+    name: "June",
+    theme: "beach",
+    imageUrl: "/months/june.jpg",
+  },
+  {
+    name: "July",
+    theme: "sunset",
+    imageUrl: "/months/july.jpg",
+  },
+  {
+    name: "August",
+    theme: "forest",
+    imageUrl: "/months/aug.jpg",
+  },
+  
+  {
+    name: "September",
+    theme: "autumn",
+    imageUrl: "/months/sept.jpg",
+  },
+  {
+    name: "October",
+    theme: "fog",
+     imageUrl: "/months/oct.jpg",
+  },
+  {
+    name: "November",
+    theme: "study",
+    imageUrl: "/months/nov.jpg",
+  },
+  {
+    name: "December",
+    theme: "bokeh",
+    imageUrl: "/months/dec.jpg",
+  },
+];
 
 const makeMood = (prefix: string, style: string) => [
   {
@@ -48,7 +113,7 @@ const makeMood = (prefix: string, style: string) => [
   },
 ];
 
-export const EDITORIAL_MONTHS: EditorialMonth[] = [
+const BASE_EDITORIAL_MONTHS: EditorialMonth[] = [
   {
     month: 0,
     issue: "January 2026",
@@ -206,3 +271,25 @@ export const EDITORIAL_MONTHS: EditorialMonth[] = [
     palette: { surface: "hsl(210 35% 96%)", range: "hsl(210 45% 84%)", ink: "hsl(218 30% 16%)" },
   },
 ];
+
+export const EDITORIAL_MONTHS: EditorialMonth[] = BASE_EDITORIAL_MONTHS.map((month, index) => {
+  const media = MONTH_MEDIA[index];
+  const profile = MONTH_PROFILE_BY_NAME.get(media.name);
+  return {
+    ...month,
+    theme: profile?.theme ?? media.theme,
+    mood: profile?.mood,
+    note: profile?.note,
+    city: profile?.city,
+    searchTerm: profile?.searchTerm,
+    colors: profile?.colors,
+    palette: profile
+      ? {
+          surface: profile.colors.accent,
+          range: profile.colors.overlay,
+          ink: profile.colors.primary,
+        }
+      : month.palette,
+    heroImage: media.imageUrl,
+  };
+});

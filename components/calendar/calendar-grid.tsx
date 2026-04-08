@@ -1,10 +1,11 @@
 "use client";
 
+import * as React from "react";
 import { format, isAfter, isBefore, isSameDay, isSameMonth, isToday } from "date-fns";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, MousePointerClick, SmilePlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import type { CalendarEvent, DateRange, SavedRange } from "@/types/calendar";
 import {
   WEEKDAY_LABELS,
@@ -21,10 +22,12 @@ type CalendarGridProps = {
   savedRanges: SavedRange[];
   events: CalendarEvent[];
   holidayDates: Set<string>;
+  holidayLookup: Map<string, string>;
   onPrevMonth: () => void;
   onNextMonth: () => void;
   onToday: () => void;
   onDayClick: (day: Date) => void;
+  onEventMove: (eventId: string, nextDate: string) => void;
 };
 
 export function CalendarGrid({
@@ -34,16 +37,19 @@ export function CalendarGrid({
   savedRanges,
   events,
   holidayDates,
+  holidayLookup,
   onPrevMonth,
   onNextMonth,
   onToday,
   onDayClick,
+  onEventMove,
 }: CalendarGridProps) {
   const normalized = normalizeRange(range);
   const cells = buildMonthCells(monthCursor);
+  const cellHeightClass = "h-[4.3rem] sm:h-[6rem]";
 
   return (
-    <section className="editorial-card paper-panel p-4 sm:p-5">
+    <section className="editorial-card paper-panel p-4 sm:p-5 xl:h-[620px] xl:overflow-y-auto">
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border/60 pb-4">
         <div>
           <p className="meta-label">Calendar</p>
@@ -52,41 +58,35 @@ export function CalendarGrid({
           </h3>
         </div>
         <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
-          <Button size="icon-sm" variant="outline" className="rounded-full" onClick={onPrevMonth}>
+          <Button size="icon-sm" variant="outline" className="rounded-full shadow-none" onClick={onPrevMonth}>
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <Button
             size="sm"
             variant="outline"
-            className="rounded-full px-3 text-xs sm:px-4 sm:text-sm"
+            className="rounded-full px-3 text-xs sm:px-4 sm:text-sm shadow-none"
             onClick={onToday}
           >
             Today
           </Button>
-          <Button size="icon-sm" variant="outline" className="rounded-full" onClick={onNextMonth}>
+          <Button size="icon-sm" variant="outline" className="rounded-full shadow-none" onClick={onNextMonth}>
             <ArrowRight className="h-4 w-4" />
           </Button>
         </div>
       </div>
-
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={format(monthCursor, "yyyy-MM")}
           initial={{
             opacity: 0,
-            y: direction > 0 ? 28 : -28,
-            rotateX: direction > 0 ? -8 : 8,
-            scale: 0.992,
+            x: direction > 0 ? -64 : 64,
           }}
-          animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+          animate={{ opacity: 1, x: 0 }}
           exit={{
             opacity: 0,
-            y: direction > 0 ? -24 : 24,
-            rotateX: direction > 0 ? 6 : -6,
-            scale: 0.992,
+            x: direction > 0 ? 64 : -64,
           }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          style={{ transformOrigin: direction > 0 ? "50% 0%" : "50% 100%" }}
         >
           <div className="mt-4 grid grid-cols-7 gap-1 text-center sm:gap-2">
             {WEEKDAY_LABELS.map((label) => (
@@ -109,8 +109,12 @@ export function CalendarGrid({
                 day > normalized.start &&
                 day < normalized.end;
               const isSingle = isStart && isEnd;
-              const hasEvent = events.some((event) => event.date === dayKey);
+              const dayEvents = events.filter((event) => event.date === dayKey);
+              const eventCount = dayEvents.length;
+              const hasEvent = eventCount > 0;
+              const heat = Math.min(eventCount, 5);
               const hasHoliday = holidayDates.has(dayKey);
+              const holidayName = holidayLookup.get(dayKey);
               const inSavedRange = savedRanges.some((saved) => {
                 const parsed = normalizeRange(saved);
                 if (!parsed.start || !parsed.end) {
@@ -128,46 +132,102 @@ export function CalendarGrid({
                   key={dayKey}
                   type="button"
                   onClick={() => onDayClick(day)}
+                  onDragOver={(event) => event.preventDefault()}
+                  onDrop={(event) => {
+                    const eventId = event.dataTransfer.getData("text/calendar-event-id");
+                    if (eventId) {
+                      onEventMove(eventId, dayKey);
+                    }
+                  }}
                   className={cn(
-                    "calendar-cell m-[1px] h-[4.3rem] min-w-0 flex-col items-start justify-between overflow-hidden border border-transparent px-1.5 py-1.5 text-left sm:m-[3px] sm:h-[6rem] sm:px-2.5 sm:py-2",
+                    "calendar-cell group m-[1px] min-w-0 flex-col items-start justify-between overflow-hidden px-1.5 py-1.5 text-left sm:m-[3px] sm:px-2.5 sm:py-2",
+                    cellHeightClass,
                     isOutside && "calendar-outside",
-                    isToday(day) && "calendar-today-ring",
-                    inSavedRange && "bg-range/40",
-                    isWithin && "range-fill m-0 rounded-none border-y border-border/20",
-                    isStart &&
-                      !isSingle &&
-                      "range-fill m-0 rounded-r-sm rounded-l-2xl border-y border-l border-border/30",
-                    isEnd &&
-                      !isSingle &&
-                      "range-fill m-0 rounded-l-sm rounded-r-2xl border-y border-r border-border/30",
-                    isSingle && "range-fill rounded-2xl",
-                    (isStart || isEnd || isSingle) &&
-                      "border-foreground/10 shadow-[0_8px_16px_rgba(0,0,0,0.06)]"
+                    (isStart || isEnd || isSingle || isWithin || inSavedRange) &&
+                      "overflow-visible"
                   )}
                 >
-                  <span
-                    className={cn(
-                      "flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-medium sm:h-8 sm:w-8 sm:text-sm",
-                      (isStart || isEnd || isSingle) && "bg-primary text-primary-foreground"
-                    )}
-                  >
-                    {format(day, "d")}
-                  </span>
                   <div className="flex w-full items-center justify-between gap-1">
-                    <span className="hidden text-[10px] text-muted-foreground sm:inline sm:text-xs">
-                      {isStart && !isSingle
-                        ? "Start"
-                        : isEnd && !isSingle
-                          ? "End"
-                          : isWithin
-                            ? "Range"
-                            : isToday(day)
-                              ? "Today"
-                              : ""}
+                    <div className="relative">
+                      <span
+                        className={cn(
+                          "flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-medium ring-1 ring-transparent transition-all duration-200 sm:h-9 sm:w-9 sm:text-sm",
+                          !(isStart || isEnd || isSingle) &&
+                            "group-hover:bg-background/78 group-hover:ring-foreground/16 group-focus-visible:bg-background/82 group-focus-visible:ring-foreground/28",
+                          (isStart || isEnd || isSingle) &&
+                            "bg-[color:var(--season-primary)] text-[color:var(--background)] -translate-y-0.5",
+                          isWithin &&
+                            !isStart &&
+                            !isEnd &&
+                            !isSingle &&
+                            "bg-[color:var(--season-primary)] text-[color:var(--background)] -translate-y-0.5",
+                          inSavedRange &&
+                            !isWithin &&
+                            !isStart &&
+                            !isEnd &&
+                            !isSingle &&
+                            "bg-background",
+                          isToday(day) &&
+                            !isWithin &&
+                            !isStart &&
+                            !isEnd &&
+                            !isSingle &&
+                            "bg-primary/12 text-primary ring-primary/30"
+                        )}
+                      >
+                        {format(day, "d")}
+                      </span>
+                      {hasHoliday && holidayName ? (
+                        <TooltipProvider>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <span
+                                className="absolute -top-1 -right-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-background/95 text-[color:var(--season-primary)]"
+                                onClick={(event) => event.stopPropagation()}
+                              >
+                                <SmilePlus className="h-2.5 w-2.5" />
+                              </span>
+                            </TooltipTrigger>
+                            <TooltipContent side="top" sideOffset={8}>
+                              {holidayName}
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
+                      ) : null}
+                    </div>
+                    {eventCount > 1 && !isOutside ? (
+                      <span className="hidden rounded-full bg-background/70 px-1.5 py-0.5 text-[10px] text-muted-foreground sm:inline">
+                        {eventCount}x
+                      </span>
+                    ) : null}
+                  </div>
+                  {dayEvents[0] && !isOutside ? (
+                    <span
+                      draggable
+                      onClick={(event) => event.stopPropagation()}
+                      onDragStart={(event) => {
+                        event.stopPropagation();
+                        event.dataTransfer.setData("text/calendar-event-id", dayEvents[0].id);
+                      }}
+                      className="hidden max-w-full truncate rounded-md border border-border/60 bg-background/85 px-1.5 py-0.5 text-[10px] text-foreground/90 sm:inline"
+                      title="Drag to another date to reschedule"
+                    >
+                      {dayEvents[0].title}
                     </span>
+                  ) : (
+                    <span className="hidden text-[10px] text-muted-foreground/70 sm:inline">&nbsp;</span>
+                  )}
+                  <div className="flex w-full items-center justify-end gap-1">
                     <div className="flex items-center gap-1">
-                      {hasHoliday ? <span className="h-1.5 w-1.5 rounded-full bg-primary" /> : null}
-                      {hasEvent ? <span className="event-dot h-1.5 w-1.5 rounded-full" /> : null}
+                      {isToday(day) && !isWithin && !isStart && !isEnd && !isSingle ? (
+                        <span className="h-1.5 w-1.5 rounded-full bg-primary/70" />
+                      ) : null}
+                      {hasEvent ? (
+                        <span
+                          className="h-2 w-2 rounded-full"
+                          style={{ background: "var(--season-primary)" }}
+                        />
+                      ) : null}
                     </div>
                   </div>
                 </button>
@@ -177,13 +237,18 @@ export function CalendarGrid({
         </motion.div>
       </AnimatePresence>
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        <Badge variant="outline" className="rounded-full border-border/60 bg-background/50 px-3 py-1 text-[11px]">
-          Start - In Range - End
-        </Badge>
-        <Badge variant="outline" className="rounded-full border-border/60 bg-background/50 px-3 py-1 text-[11px]">
-          Click start, click end, click again to restart
-        </Badge>
+      <div className="mt-4 rounded-2xl bg-background/45 px-4 py-3">
+        <div className="flex items-start gap-3">
+          <div className="mt-0.5 rounded-full bg-background/75 p-2 text-muted-foreground">
+            <MousePointerClick className="h-3.5 w-3.5" />
+          </div>
+          <div>
+            <p className="text-sm font-medium text-foreground/90">Select a date range</p>
+            <p className="text-xs leading-5 text-muted-foreground">
+              Click once for the start, click again for the end, then choose any new day to begin a fresh range.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

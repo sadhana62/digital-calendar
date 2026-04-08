@@ -1,0 +1,182 @@
+[
+  {
+    "month": "April",
+    "year": 2025,
+    "mood": "hopeful",
+    "note": "You started fresh this month. Keep growing, even if progress feels small.",
+    "theme": "spring bloom",
+    "city": "Amsterdam",
+    "searchTerm": "spring flowers sunlight aesthetic",
+    "colors": {
+      "primary": "#A8D5BA",
+      "secondary": "#F7C8E0",
+      "accent": "#FFF2B2",
+      "overlay": "rgba(168, 213, 186, 0.22)"
+    }
+  },
+  {
+    "month": "May",
+    "year": 2025,
+    "mood": "happy",
+    "note": "You carried warmth and positivity this month. Let yourself enjoy how far you've come.",
+    "theme": "golden bloom",
+    "city": "Kyoto",
+    "searchTerm": "flower garden sunlight cinematic",
+    "colors": {
+      "primary": "#FFD670",
+      "secondary": "#FF9AA2",
+      "accent": "#FFF5D6",
+      "overlay": "rgba(255, 214, 112, 0.22)"
+    }
+  },
+  {
+    "month": "June",
+    "year": 2025,
+    "mood": "calm",
+    "note": "You found moments of peace this month. Keep protecting your quiet energy.",
+    "theme": "summer breeze",
+    "city": "Santorini",
+    "searchTerm": "ocean waves soft blue sky",
+    "colors": {
+      "primary": "#8ED1FC",
+      "secondary": "#D6F6FF",
+      "accent": "#FFF9C4",
+      "overlay": "rgba(142, 209, 252, 0.22)"
+    }
+  },
+  {
+    "month": "July",
+    "year": 2025,
+    "mood": "energetic",
+    "note": "This month was full of movement and life. Keep showing up with courage.",
+    "theme": "sunlit freedom",
+    "city": "Barcelona",
+    "searchTerm": "summer sunlight trees road trip",
+    "colors": {
+      "primary": "#FFB347",
+      "secondary": "#FF6961",
+      "accent": "#FFF1CC",
+      "overlay": "rgba(255, 179, 71, 0.22)"
+    }
+  },
+  {
+    "month": "August",
+    "year": 2025,
+    "mood": "bright",
+    "note": "You carried bright energy this month. Let yourself shine without apology.",
+    "theme": "golden hour",
+    "city": "Los Angeles",
+    "searchTerm": "city sunset golden hour aesthetic",
+    "colors": {
+      "primary": "#F4A261",
+      "secondary": "#E76F51",
+      "accent": "#FFE8D6",
+      "overlay": "rgba(244, 162, 97, 0.22)"
+    }
+  },
+  {
+    "month": "September",
+    "year": 2025,
+    "mood": "focused",
+    "note": "You worked hard this month. Slow down for a second and appreciate your discipline.",
+    "theme": "productive reset",
+    "city": "London",
+    "searchTerm": "minimal workspace coffee sunlight",
+    "colors": {
+      "primary": "#7FB069",
+      "secondary": "#D9EDBF",
+      "accent": "#F4F1DE",
+      "overlay": "rgba(127, 176, 105, 0.22)"
+    }
+  },
+  {
+    "month": "October",
+    "year": 2025,
+    "mood": "reflective",
+    "note": "You've been learning a lot about yourself. Trust the season of change.",
+    "theme": "autumn warmth",
+    "city": "Prague",
+    "searchTerm": "autumn leaves coffee cozy aesthetic",
+    "colors": {
+      "primary": "#C97C5D",
+      "secondary": "#F2CC8F",
+      "accent": "#FFF3E2",
+      "overlay": "rgba(201, 124, 93, 0.22)"
+    }
+  },
+  {
+    "month": "November",
+    "year": 2025,
+    "mood": "busy",
+    "note": "You've been carrying a lot lately. Take one deep breath and be proud of yourself.",
+    "theme": "moody calm",
+    "city": "Edinburgh",
+    "searchTerm": "rain window dark cozy cinematic",
+    "colors": {
+      "primary": "#6D8299",
+      "secondary": "#B8C4D6",
+      "accent": "#EAEAEA",
+      "overlay": "rgba(109, 130, 153, 0.22)"
+    }
+  },
+  {
+    "month": "December",
+    "year": 2025,
+    "mood": "grateful",
+    "note": "This month reminds you to slow down, soften, and hold gratitude close.",
+    "theme": "festive glow",
+    "city": "Vienna",
+    "searchTerm": "christmas lights cozy winter aesthetic",
+    "colors": {
+      "primary": "#D4A373",
+      "secondary": "#FAEDCD",
+      "accent": "#FEFAE0",
+      "overlay": "rgba(212, 163, 115, 0.22)"
+    }
+  },
+  {
+    "month": "January",
+    "year": 2026,
+    "mood": "motivated",
+    "note": "A new chapter has started. You don't need to rush — just begin.",
+    "theme": "fresh start",
+    "city": "Reykjavik",
+    "searchTerm": "snow sunlight clean winter aesthetic",
+    "colors": {
+      "primary": "#A9D6E5",
+      "secondary": "#E0FBFC",
+      "accent": "#F8F9FA",
+      "overlay": "rgba(169, 214, 229, 0.22)"
+    }
+  },
+  {
+    "month": "February",
+    "year": 2026,
+    "mood": "loved",
+    "note": "Be softer with yourself this month. You deserve your own kindness too.",
+    "theme": "romantic glow",
+    "city": "Paris",
+    "searchTerm": "romantic city lights winter cozy",
+    "colors": {
+      "primary": "#F4A7B9",
+      "secondary": "#F7D6E0",
+      "accent": "#FFF0F5",
+      "overlay": "rgba(244, 167, 185, 0.22)"
+    }
+  },
+  {
+    "month": "March",
+    "year": 2026,
+    "mood": "renewed",
+    "note": "You are stepping into something new. Let this month remind you of your strength.",
+    "theme": "fresh bloom",
+    "city": "Seoul",
+    "searchTerm": "spring light flowers fresh aesthetic",
+    "colors": {
+      "primary": "#B5EAD7",
+      "secondary": "#C7CEEA",
+      "accent": "#FFFBEA",
+      "overlay": "rgba(181, 234, 215, 0.22)"
+    }
+  }
+]
