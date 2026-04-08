@@ -1,130 +1,246 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
-
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: 42 36% 98%;
+  --foreground: 22 18% 10%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 22 18% 10%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 22 18% 10%;
+
+  --primary: 24 24% 14%;
+  --primary-foreground: 40 30% 96%;
+
+  --secondary: 38 30% 95%;
+  --secondary-foreground: 22 18% 12%;
+
+  --muted: 36 20% 94%;
+  --muted-foreground: 24 8% 34%;
+
+  --accent: 38 28% 93%;
+  --accent-foreground: 22 18% 12%;
+
+  --destructive: 0 72% 50%;
+  --destructive-foreground: 36 22% 96%;
+
+  --border: 30 14% 78%;
+  --input: 30 14% 78%;
+  --ring: 24 28% 24%;
+
+  --radius: 1.25rem;
+
+  /* Custom editorial tokens */
+  --paper: 44 40% 99%;
+  --paper-2: 40 30% 95%;
+  --ink-soft: 22 10% 24%;
+  --ink-faint: 24 8% 42%;
+  --hero-overlay: 24 18% 10%;
+  --range: 28 16% 84%;
+  --range-foreground: 24 12% 14%;
+  --calendar-hover: 40 36% 92%;
+  --calendar-today: 30 44% 80%;
+  --event-dot: 24 20% 20%;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: 226 18% 8%;
+  --foreground: 38 24% 96%;
+
+  --card: 224 18% 12%;
+  --card-foreground: 38 24% 96%;
+
+  --popover: 224 18% 12%;
+  --popover-foreground: 38 24% 96%;
+
+  --primary: 36 34% 90%;
+  --primary-foreground: 224 18% 10%;
+
+  --secondary: 223 16% 18%;
+  --secondary-foreground: 36 20% 92%;
+
+  --muted: 224 16% 16%;
+  --muted-foreground: 34 10% 76%;
+
+  --accent: 223 16% 20%;
+  --accent-foreground: 36 20% 92%;
+
+  --destructive: 0 62% 40%;
+  --destructive-foreground: 36 16% 94%;
+
+  --border: 224 14% 28%;
+  --input: 224 14% 28%;
+  --ring: 36 24% 80%;
+
+  /* Custom editorial tokens */
+  --paper: 223 18% 11%;
+  --paper-2: 223 16% 15%;
+  --ink-soft: 36 16% 92%;
+  --ink-faint: 34 10% 74%;
+  --hero-overlay: 225 12% 4%;
+  --range: 223 18% 24%;
+  --range-foreground: 36 14% 94%;
+  --calendar-hover: 223 16% 22%;
+  --calendar-today: 32 26% 36%;
+  --event-dot: 36 16% 92%;
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-  html {
-    @apply font-sans;
-  }
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-paper: hsl(var(--paper));
+  --color-paper-2: hsl(var(--paper-2));
+  --color-ink-soft: hsl(var(--ink-soft));
+  --color-ink-faint: hsl(var(--ink-faint));
+  --color-hero-overlay: hsl(var(--hero-overlay));
+  --color-range: hsl(var(--range));
+  --color-range-foreground: hsl(var(--range-foreground));
+  --color-calendar-hover: hsl(var(--calendar-hover));
+  --color-calendar-today: hsl(var(--calendar-today));
+  --color-event-dot: hsl(var(--event-dot));
+
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+}
+
+* {
+  @apply border-border;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-foreground font-sans;
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.42), transparent 30%),
+    radial-gradient(circle at 100% 100%, rgba(232, 214, 184, 0.2), transparent 40%);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(circle at 10% 0%, rgba(255, 255, 255, 0.1), transparent 28%),
+    radial-gradient(circle at 100% 100%, rgba(214, 184, 140, 0.1), transparent 36%);
+}
+
+::selection {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.editorial-shell {
+  @apply min-h-screen bg-background text-foreground;
+}
+
+.editorial-card {
+  @apply rounded-2xl border border-border/80 bg-card shadow-[0_12px_32px_rgba(30,24,12,0.08)];
+}
+
+.dark .editorial-card {
+  @apply shadow-[0_16px_34px_rgba(0,0,0,0.38)];
+}
+
+.editorial-glass {
+  @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md;
+}
+
+.paper-panel {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--season-surface, hsl(var(--paper))) 14%, hsl(var(--paper)) 86%) 0%,
+    color-mix(in oklab, hsl(var(--paper-2)) 92%, transparent) 100%
+  );
+}
+
+.hero-overlay {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    hsla(var(--hero-overlay), 0.10) 40%,
+    hsla(var(--hero-overlay), 0.82) 100%
+  );
+}
+
+.serif-display {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+.meta-label {
+  @apply text-[10px] uppercase tracking-[0.24em] text-muted-foreground/90;
+}
+
+.section-title {
+  @apply text-lg font-medium tracking-tight;
+}
+
+.soft-divider {
+  @apply border-t border-border/60;
+}
+
+.calendar-cell {
+  @apply relative flex h-14 w-full items-start justify-center rounded-xl text-sm transition-all duration-200;
+}
+
+.calendar-cell:hover {
+  background: color-mix(in oklab, hsl(var(--calendar-hover)) 80%, transparent);
+}
+
+.calendar-cell:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.calendar-outside {
+  @apply text-muted-foreground/45;
+}
+
+.calendar-today-ring {
+  box-shadow: inset 0 0 0 1px hsl(var(--calendar-today));
+}
+
+.range-fill {
+  background: color-mix(in oklab, var(--season-range, hsl(var(--range))) 55%, hsl(var(--range)) 45%);
+  color: var(--season-ink, hsl(var(--range-foreground)));
+}
+
+.event-dot {
+  background: hsl(var(--event-dot));
 }
