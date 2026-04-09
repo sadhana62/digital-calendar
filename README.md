@@ -2,7 +2,7 @@
 
 A beautifully designed, editorial-style digital calendar application built for visual planning, memory archiving, and note-taking arranged with editorial calm. 
 
-## ✨ Main Features
+##  Main Features
 
 - **Editorial Calendar View**: Navigate through time with a curated, magazine-like interface featuring monthly hero images, specific moods, and thematic notes.
 - **Interactive 3D Gallery**: Click on the monthly editorial hero image to trigger a 3D flip animation, revealing the curated mood and theme of the month.
@@ -14,7 +14,7 @@ A beautifully designed, editorial-style digital calendar application built for v
 - **Local Storage Persistence**: All your events, notes, and ranges are automatically saved to your browser's local storage so you never lose your data.
 - **Theme Support**: Built-in dark and light mode toggle for a comfortable viewing experience at any time of day.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Framework**: [Next.js](https://nextjs.org/) (React)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
@@ -22,7 +22,7 @@ A beautifully designed, editorial-style digital calendar application built for v
 - **Icons**: [Lucide React](https://lucide.dev/)
 - **Date Manipulation**: [date-fns](https://date-fns.org/)
 
-## 🚀 How to Run Locally
+## How to Run Locally
 
 Follow these instructions to get the project up and running on your local machine.
 
