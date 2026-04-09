@@ -398,6 +398,19 @@ export function CuratedTimeApp({ initialDate }: { initialDate?: string }) {
   }
 
   function removeSavedRange(id: string) {
+    const toRemove = (monthRanges[monthKey] ?? []).find((item) => item.id === id);
+    const normalizedActive = normalizeRange(range);
+
+    if (
+      toRemove &&
+      normalizedActive.start &&
+      normalizedActive.end &&
+      toDateKey(normalizedActive.start) === toRemove.start &&
+      toDateKey(normalizedActive.end) === toRemove.end
+    ) {
+      setRange({ start: null, end: null });
+    }
+
     setMonthRanges((prev) => {
       const existing = prev[monthKey] ?? [];
       return { ...prev, [monthKey]: existing.filter((item) => item.id !== id) };
@@ -513,20 +526,38 @@ export function CuratedTimeApp({ initialDate }: { initialDate?: string }) {
       </p>
 
       {hasCompleteRange ? (
-        <div className="mt-4 rounded-2xl border border-border/60 bg-background/55 p-3">
-          <p className="text-sm font-medium text-foreground/90">
+        <div className="mt-4 rounded-2xl border-2 border-[color:var(--season-primary)] bg-[color:var(--season-range)]/20 p-4 shadow-sm ring-4 ring-[color:var(--season-primary)]/10 animate-in fade-in zoom-in-95 duration-300">
+          <div className="mb-1 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="flex h-2 w-2 animate-pulse rounded-full bg-[color:var(--season-primary)]" />
+              <p className="text-xs font-semibold uppercase tracking-wider text-[color:var(--season-primary)]">
+                Range Selected
+              </p>
+            </div>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-6 rounded-md px-2 text-[10px] uppercase tracking-wider text-muted-foreground hover:bg-background/50 hover:text-foreground shadow-none"
+              onClick={() => setRange({ start: null, end: null })}
+            >
+              Clear
+            </Button>
+          </div>
+          <p className="text-base font-medium text-foreground/90">
             {format(normalized.start!, "MMM dd")} to {format(normalized.end!, "MMM dd, yyyy")}
           </p>
           <div className="mt-3 flex flex-col gap-2 sm:flex-row">
             <Input
+              autoFocus
               value={rangeLabel}
               onChange={(event) => setRangeLabel(event.target.value)}
               placeholder="Why are you selecting this range?"
-              className="h-10 rounded-xl border-border/70 bg-background/80"
+              className="h-10 rounded-xl border-[color:var(--season-primary)]/30 bg-background focus-visible:ring-[color:var(--season-primary)]/50"
+              onKeyDown={(e) => { if (e.key === "Enter" && rangeLabel.trim()) saveSelectedRange(); }}
             />
             <Button
               onClick={saveSelectedRange}
-              className="h-10 rounded-xl px-4 shadow-none"
+              className="h-10 rounded-xl bg-[color:var(--season-primary)] px-4 text-[color:var(--background)] shadow-none hover:opacity-90"
               disabled={!rangeLabel.trim()}
             >
               Save reason

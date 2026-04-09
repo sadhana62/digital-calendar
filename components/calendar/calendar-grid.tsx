@@ -140,11 +140,15 @@ export function CalendarGrid({
                     }
                   }}
                   className={cn(
-                    "calendar-cell group m-[1px] min-w-0 flex-col items-start justify-between overflow-hidden px-1.5 py-1.5 text-left sm:m-[3px] sm:px-2.5 sm:py-2",
+                    "calendar-cell group m-[1px] min-w-0 flex flex-col items-start justify-between overflow-hidden px-1.5 py-1.5 text-left sm:m-[3px] sm:px-2.5 sm:py-2 rounded-xl transition-all duration-200",
                     cellHeightClass,
                     isOutside && "calendar-outside",
                     (isStart || isEnd || isSingle || isWithin || inSavedRange) &&
-                      "overflow-visible"
+                      "overflow-visible",
+                    isWithin && !isStart && !isEnd && "bg-[color:var(--season-range)]/60 rounded-sm sm:rounded-md",
+                    isStart && !isSingle && "bg-[color:var(--season-range)]/60 rounded-r-sm sm:rounded-r-md",
+                    isEnd && !isSingle && "bg-[color:var(--season-range)]/60 rounded-l-sm sm:rounded-l-md",
+                    isSingle && "bg-[color:var(--season-range)]/60"
                   )}
                 >
                   <div className="flex w-full items-center justify-between gap-1">
@@ -155,12 +159,9 @@ export function CalendarGrid({
                           !(isStart || isEnd || isSingle) &&
                             "group-hover:bg-background/78 group-hover:ring-foreground/16 group-focus-visible:bg-background/82 group-focus-visible:ring-foreground/28",
                           (isStart || isEnd || isSingle) &&
-                            "bg-[color:var(--season-primary)] text-[color:var(--background)] -translate-y-0.5",
-                          isWithin &&
-                            !isStart &&
-                            !isEnd &&
-                            !isSingle &&
-                            "bg-[color:var(--season-primary)] text-[color:var(--background)] -translate-y-0.5",
+                            "bg-[color:var(--season-primary)] text-[color:var(--background)] shadow-md -translate-y-0.5",
+                          isWithin && !isStart && !isEnd && !isSingle &&
+                            "text-foreground font-semibold",
                           inSavedRange &&
                             !isWithin &&
                             !isStart &&
